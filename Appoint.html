@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Appointment List</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <h2>All Appointments</h2>
+   <button class="button" id="b">Delete</button>
+  <table class="box" border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Address</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody id="table-body">
+    </tbody>
+  </table>
+    
+ <script>
+    fetch('http://localhost:3000/appointments')
+  .then(response => response.json())
+  .then(data => {
+    const tbody = document.getElementById('table-body');
+    data.forEach(row => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${row.id}</td>
+        <td>${row.firstname}</td>
+        <td>${row.lastname}</td>
+        <td>${row.address}</td>
+        <td>${row.phone}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  })
+  .catch(error => console.error('Error:', error));</script>
+</body>
+</html>
